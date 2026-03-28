@@ -1,0 +1,449 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Phone, 
+  Calendar, 
+  MapPin, 
+  Clock, 
+  Star, 
+  Menu, 
+  X, 
+  ChevronRight,
+  Activity,
+  Smile,
+  ShieldPlus,
+  Stethoscope,
+  HeartPulse
+} from 'lucide-react';
+
+export default function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Handle scroll effect for sticky header
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
+  return (
+    <div className="font-sans text-gray-800 bg-white selection:bg-teal-200 selection:text-teal-900">
+      {/* Top Notification Bar */}
+      <div className="bg-teal-700 text-white py-2 px-4 text-sm hidden md:flex justify-between items-center">
+        <div className="flex items-center space-x-4">
+          <span className="flex items-center"><MapPin size={14} className="mr-1"/> Battala, Serampore</span>
+          <span className="flex items-center"><Clock size={14} className="mr-1"/> Mon–Sun: 9 AM – 10 PM</span>
+        </div>
+        <div className="flex items-center font-medium">
+          <span className="flex items-center"><Star size={14} className="mr-1 text-yellow-300 fill-current"/> 5.0/5 Stars (Google Reviews)</span>
+        </div>
+      </div>
+
+      {/* Main Header / Navigation */}
+      <header className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-3' : 'bg-white/95 backdrop-blur-sm py-4 md:py-5'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+          {/* Logo */}
+          <div className="flex items-center cursor-pointer" onClick={() => scrollToSection('home')}>
+            <div className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center text-white mr-3 shadow-sm">
+              <Activity size={24} />
+            </div>
+            <div>
+              <h1 className="text-xl md:text-2xl font-bold text-gray-900 leading-tight">Dr. Indranil De</h1>
+              <p className="text-xs text-teal-600 font-semibold tracking-wide uppercase">Dental Surgeon</p>
+            </div>
+          </div>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex space-x-8 items-center">
+            <button onClick={() => scrollToSection('services')} className="text-gray-600 hover:text-teal-600 font-medium transition-colors">Services</button>
+            <button onClick={() => scrollToSection('about')} className="text-gray-600 hover:text-teal-600 font-medium transition-colors">About</button>
+            <button onClick={() => scrollToSection('reviews')} className="text-gray-600 hover:text-teal-600 font-medium transition-colors">Reviews</button>
+            <button onClick={() => scrollToSection('contact')} className="text-gray-600 hover:text-teal-600 font-medium transition-colors">Contact</button>
+            
+            <a href="tel:09830957233" className="flex items-center text-teal-700 font-bold border-2 border-teal-100 bg-teal-50 px-4 py-2 rounded-full hover:bg-teal-100 transition-colors">
+              <Phone size={18} className="mr-2" />
+              098309 57233
+            </a>
+            <button onClick={() => scrollToSection('appointment')} className="bg-teal-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-teal-700 transition-colors shadow-sm shadow-teal-200">
+              Book Appointment
+            </button>
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button className="md:hidden text-gray-600" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+
+        {/* Mobile Nav Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-4 px-4 flex flex-col space-y-4">
+            <button onClick={() => scrollToSection('services')} className="text-left py-2 text-gray-700 font-medium border-b border-gray-50">Services</button>
+            <button onClick={() => scrollToSection('about')} className="text-left py-2 text-gray-700 font-medium border-b border-gray-50">About</button>
+            <button onClick={() => scrollToSection('reviews')} className="text-left py-2 text-gray-700 font-medium border-b border-gray-50">Reviews</button>
+            <button onClick={() => scrollToSection('contact')} className="text-left py-2 text-gray-700 font-medium border-b border-gray-50">Contact & Map</button>
+            <button onClick={() => scrollToSection('appointment')} className="bg-teal-600 text-white w-full py-3 rounded-lg font-medium flex justify-center items-center mt-2">
+              <Calendar size={18} className="mr-2" /> Book Appointment
+            </button>
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* HERO SECTION */}
+        <section id="home" className="pt-28 pb-16 md:pt-40 md:pb-24 bg-gradient-to-br from-teal-50 via-white to-blue-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 md:pr-8">
+              <div className="inline-flex items-center bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm font-semibold mb-2">
+                <Star size={14} className="text-yellow-500 fill-current mr-1" />
+                Rated 5.0/5 by Serampore Patients
+              </div>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                Expert Dental Care in the Heart of <span className="text-teal-600">Serampore</span>
+              </h2>
+              <p className="text-lg text-gray-600 md:text-xl leading-relaxed">
+                Dr. Indranil De provides comprehensive, gentle dental solutions with a focus on your comfort and long-term oral health.
+              </p>
+              <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                <button onClick={() => scrollToSection('appointment')} className="bg-teal-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-teal-700 transition-all shadow-lg shadow-teal-200 flex items-center justify-center">
+                  Book Appointment <ChevronRight size={20} className="ml-1" />
+                </button>
+                <a href="tel:09830957233" className="bg-white text-teal-700 border-2 border-teal-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-teal-50 transition-all flex items-center justify-center">
+                  <Phone size={20} className="mr-2" /> Call Now
+                </a>
+              </div>
+              <div className="flex items-center text-sm text-gray-500 pt-2">
+                <ShieldPlus size={16} className="mr-2 text-teal-500" /> Advanced Medical Procedures & Strict Hygiene
+              </div>
+            </div>
+            
+            {/* Hero Image - Soft rounded placeholder for medical clinic setting */}
+            <div className="relative">
+              <div className="absolute inset-0 bg-teal-200 rounded-[2rem] transform rotate-3 scale-105 opacity-50"></div>
+              <img 
+                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                alt="Modern Dental Clinic" 
+                className="relative rounded-[2rem] shadow-2xl object-cover h-[400px] md:h-[500px] w-full border-4 border-white"
+              />
+              {/* Floating trust badge */}
+              <div className="absolute -bottom-6 -left-6 md:-left-10 bg-white p-4 rounded-xl shadow-xl border border-gray-100 flex items-center animate-bounce-slow">
+                <div className="bg-green-100 p-3 rounded-full mr-4">
+                  <Smile className="text-green-600" size={24} />
+                </div>
+                <div>
+                  <p className="font-bold text-gray-900">Gentle Care</p>
+                  <p className="text-sm text-gray-500">Pain-free treatments</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICES SECTION */}
+        <section id="services" className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <h3 className="text-teal-600 font-semibold tracking-wider uppercase mb-2">Our Expertise</h3>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Comprehensive Dental Solutions</h2>
+              <p className="text-gray-600 text-lg">We offer a wide range of services using modern equipment to ensure you receive the highest standard of care.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {/* Service 1 */}
+              <div className="bg-gray-50 rounded-2xl p-8 hover:bg-teal-50 hover:shadow-lg transition-all border border-gray-100 group">
+                <div className="bg-white w-14 h-14 rounded-xl shadow-sm flex items-center justify-center mb-6 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <Stethoscope size={28} />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-3">General Checkups & Cleaning</h4>
+                <p className="text-gray-600">Routine examinations, professional scaling, and preventive care to maintain optimal oral health.</p>
+              </div>
+
+              {/* Service 2 */}
+              <div className="bg-gray-50 rounded-2xl p-8 hover:bg-teal-50 hover:shadow-lg transition-all border border-gray-100 group">
+                <div className="bg-white w-14 h-14 rounded-xl shadow-sm flex items-center justify-center mb-6 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <HeartPulse size={28} />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-3">Root Canal Treatment (RCT)</h4>
+                <p className="text-gray-600">Painless endodontic therapy to save infected teeth, using advanced rotary equipment for precision.</p>
+              </div>
+
+              {/* Service 3 */}
+              <div className="bg-gray-50 rounded-2xl p-8 hover:bg-teal-50 hover:shadow-lg transition-all border border-gray-100 group">
+                <div className="bg-white w-14 h-14 rounded-xl shadow-sm flex items-center justify-center mb-6 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <Smile size={28} />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-3">Cosmetic & Whitening</h4>
+                <p className="text-gray-600">Enhance your smile with professional teeth whitening, veneers, and aesthetic restorations.</p>
+              </div>
+
+              {/* Service 4 */}
+              <div className="bg-gray-50 rounded-2xl p-8 hover:bg-teal-50 hover:shadow-lg transition-all border border-gray-100 group">
+                <div className="bg-white w-14 h-14 rounded-xl shadow-sm flex items-center justify-center mb-6 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <Activity size={28} />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-3">Dental Implants & Surgery</h4>
+                <p className="text-gray-600">Permanent solutions for missing teeth and safe extraction procedures including impacted wisdom teeth.</p>
+              </div>
+
+              {/* Service 5 */}
+              <div className="bg-gray-50 rounded-2xl p-8 hover:bg-teal-50 hover:shadow-lg transition-all border border-gray-100 group">
+                <div className="bg-white w-14 h-14 rounded-xl shadow-sm flex items-center justify-center mb-6 text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                  <ShieldPlus size={28} />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-3">Pediatric Dentistry</h4>
+                <p className="text-gray-600">Gentle, friendly, and patient care specially designed for children's developing dental needs.</p>
+              </div>
+              
+              {/* CTA Card */}
+              <div className="bg-teal-600 rounded-2xl p-8 shadow-lg text-white flex flex-col justify-center items-center text-center">
+                <h4 className="text-2xl font-bold mb-4">Need a Consultation?</h4>
+                <p className="text-teal-100 mb-6">Let's discuss your treatment plan.</p>
+                <button onClick={() => scrollToSection('appointment')} className="bg-white text-teal-700 px-6 py-3 rounded-full font-bold hover:bg-teal-50 transition-colors w-full">
+                  Request Callback
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT SECTION */}
+        <section id="about" className="py-20 bg-teal-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row items-center gap-12">
+              <div className="w-full md:w-1/2">
+                <img 
+                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                  alt="Doctor with patient" 
+                  className="rounded-2xl shadow-xl w-full object-cover h-[450px]"
+                />
+              </div>
+              <div className="w-full md:w-1/2 space-y-6">
+                <h3 className="text-teal-600 font-semibold tracking-wider uppercase">About The Clinic</h3>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Committed to Excellence & Hygiene</h2>
+                <p className="text-lg text-gray-600">
+                  Located conveniently in Battala, Serampore, Dr. Indranil De’s clinic is a premier destination for modern dentistry in the Hooghly area. With years of surgical and clinical experience, Dr. De is dedicated to providing personalized care.
+                </p>
+                <p className="text-lg text-gray-600">
+                  We understand that visiting the dentist can be intimidating. That’s why we prioritize a gentle approach, utilizing advanced technology and maintaining strict sterilization protocols to ensure a safe, pain-free experience.
+                </p>
+                
+                <div className="grid grid-cols-2 gap-6 pt-4">
+                  <div className="border-l-4 border-teal-500 pl-4">
+                    <p className="text-3xl font-bold text-gray-900">Modern</p>
+                    <p className="text-gray-600 font-medium">Equipment</p>
+                  </div>
+                  <div className="border-l-4 border-teal-500 pl-4">
+                    <p className="text-3xl font-bold text-gray-900">100%</p>
+                    <p className="text-gray-600 font-medium">Sterilization</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TESTIMONIALS SECTION */}
+        <section id="reviews" className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <div className="flex justify-center mb-4">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} size={32} className="text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Patient Proof & Trust</h2>
+              <p className="text-xl text-teal-600 font-semibold">5.0/5 Stars from 8+ Google Reviews</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* Review 1 */}
+              <div className="bg-gray-50 p-8 rounded-2xl relative">
+                <div className="text-teal-200 absolute top-4 right-6 text-6xl font-serif">"</div>
+                <div className="flex mb-4">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} size={18} className="text-yellow-400 fill-current" />
+                  ))}
+                </div>
+                <p className="text-lg text-gray-700 italic mb-6 relative z-10">
+                  "Excellent Doctor and his treatment is very good. He takes the time to explain everything clearly."
+                </p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-bold mr-3">
+                    P
+                  </div>
+                  <div>
+                    <p className="font-bold text-gray-900">Patient Review</p>
+                    <p className="text-sm text-gray-500">Google Local Guide</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Review 2 */}
+              <div className="bg-gray-50 p-8 rounded-2xl relative">
+                <div className="text-teal-200 absolute top-4 right-6 text-6xl font-serif">"</div>
+                <div className="flex mb-4">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} size={18} className="text-yellow-400 fill-current" />
+                  ))}
+                </div>
+                <p className="text-lg text-gray-700 italic mb-6 relative z-10">
+                  "Good Service and Very kindly. The clinic is very clean and the staff makes you feel comfortable instantly."
+                </p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold mr-3">
+                    A
+                  </div>
+                  <div>
+                    <p className="font-bold text-gray-900">Patient Review</p>
+                    <p className="text-sm text-gray-500">Google Maps</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT & APPOINTMENT SECTION */}
+        <section id="contact" className="py-20 bg-gray-900 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12">
+              
+              {/* Info & Map */}
+              <div className="space-y-8">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4">Visit Our Clinic</h2>
+                  <p className="text-gray-400 text-lg">We are conveniently located to serve Serampore and surrounding Hooghly areas.</p>
+                </div>
+                
+                <div className="space-y-6">
+                  <div className="flex items-start">
+                    <div className="bg-teal-600/20 p-3 rounded-lg mr-4">
+                      <MapPin className="text-teal-400" size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg text-gray-200">Address</h4>
+                      <p className="text-gray-400 leading-relaxed">
+                        613/B, Grand Trunk Rd, <br />
+                        Battala, Serampore, <br />
+                        Hooghly, West Bengal 712201
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start">
+                    <div className="bg-teal-600/20 p-3 rounded-lg mr-4">
+                      <Clock className="text-teal-400" size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg text-gray-200">Working Hours</h4>
+                      <p className="text-gray-400">Monday – Sunday <br /> 9:00 AM – 10:00 PM</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start">
+                    <div className="bg-teal-600/20 p-3 rounded-lg mr-4">
+                      <Phone className="text-teal-400" size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-lg text-gray-200">Contact Number</h4>
+                      <p className="text-gray-400">098309 57233</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Map Embed */}
+                <div className="w-full h-64 rounded-xl overflow-hidden shadow-lg border border-gray-700">
+                  <iframe 
+                    title="Google Maps location of Dr. Indranil De Dental Clinic"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14725.275529881188!2d88.3325608!3d22.7538283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89b21f3b2dbcb%3A0xc3924f216260ab55!2sBattala%2C%2C%20Serampore%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style={{ border: 0 }} 
+                    allowFullScreen="" 
+                    loading="lazy" 
+                    referrerPolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+
+              {/* Quick Appointment Form */}
+              <div id="appointment" className="bg-white rounded-2xl p-8 md:p-10 shadow-2xl text-gray-900 border border-gray-100">
+                <h3 className="text-2xl font-bold mb-2">Request a Callback</h3>
+                <p className="text-gray-600 mb-8">Leave your details below and our team will get back to you shortly to confirm your appointment.</p>
+                
+                <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); alert("Thank you! Your request has been submitted. We will contact you soon."); }}>
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="name" required className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all" placeholder="John Doe" />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" id="phone" required className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all" placeholder="e.g. 098309 57233" />
+                  </div>
+
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-1">Service Needed (Optional)</label>
+                    <select id="service" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all bg-white">
+                      <option>General Checkup & Cleaning</option>
+                      <option>Root Canal Treatment</option>
+                      <option>Tooth Extraction / Surgery</option>
+                      <option>Cosmetic / Whitening</option>
+                      <option>Other / Not Sure</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Preferred Time / Message</label>
+                    <textarea id="message" rows="3" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all" placeholder="Let us know when you'd like to visit..."></textarea>
+                  </div>
+
+                  <button type="submit" className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 px-6 rounded-lg transition-colors flex justify-center items-center text-lg shadow-lg shadow-teal-200">
+                    <Calendar size={20} className="mr-2" /> Request Appointment
+                  </button>
+                  <p className="text-xs text-center text-gray-500 mt-4">We respect your privacy. Your information is secure.</p>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-950 text-gray-400 py-8 border-t border-gray-800 pb-24 md:pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+          <div className="mb-4 md:mb-0">
+            <h5 className="text-white font-bold text-lg mb-1">Dr. Indranil De</h5>
+            <p className="text-sm">Expert Dental Surgeon in Serampore, Hooghly.</p>
+          </div>
+          <div className="text-sm">
+            &copy; {new Date().getFullYear()} Dr. Indranil De Dental Clinic. All rights reserved.
+          </div>
+        </div>
+      </footer>
+
+      {/* STICKY BOTTOM BAR FOR MOBILE (CRITICAL FOR CONVERSIONS) */}
+      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 flex justify-between gap-3 pb-safe">
+        <a href="tel:09830957233" className="flex-1 bg-white border-2 border-teal-600 text-teal-700 py-3 rounded-xl font-bold flex justify-center items-center text-sm shadow-sm">
+          <Phone size={18} className="mr-2" /> Call Now
+        </a>
+        <button onClick={() => scrollToSection('appointment')} className="flex-1 bg-teal-600 text-white py-3 rounded-xl font-bold flex justify-center items-center text-sm shadow-sm">
+          <Calendar size={18} className="mr-2" /> Book
+        </button>
+      </div>
+
+    </div>
+  );
+}
